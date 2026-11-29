@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pinchgate - steadying a pinch gesture, measured</title>
+<meta name="description" content="A pinch gesture detected from noisy hand-landmark distances: single threshold, hysteresis and dwell detectors, six stream filters, and a measured trade between flicker and lag. Synthetic data only.">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap head-row">
+    <div class="brand"><img src="icon.svg" alt="" width="34" height="34"><div><h1>Pinchgate</h1><p class="tag">steady pinch gestures, measured</p></div></div>
+    <nav>
+      <a href="#play" data-tab="play" class="tab on">Playground</a>
+      <a href="#results" data-tab="results" class="tab">Results</a>
+      <a href="#method" data-tab="method" class="tab">Method</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section id="tab-play" class="panel">
+    <p class="lede">A hand tracker reports how far the thumb tip is from the index tip, a little differently on every frame. A <strong>pinch</strong> app has to turn that jittery number into clean close and open events. Pick a noise level, a filter and a detector and watch one simulated recording. There is no camera here: the distance is a synthetic schedule with added noise.</p>
+    <div class="ask-bar">
+      <select id="n-select" aria-label="noise level"></select>
+      <select id="f-select" aria-label="filter"></select>
+      <select id="d-select" aria-label="detector"></select>
+      <select id="s-select" aria-label="recording"></select>
+    </div>
+    <div class="chips" id="status"></div>
+    <h3>Replay</h3>
+    <pre class="md chart tall" id="trace"></pre>
+  </section>
+
+  <section id="tab-results" class="panel hidden">
+    <p class="lede">Every number below is computed in your browser by the same code the tests run in Node. Each recording has six pinches at 30 frames per second.</p>
+    <div id="results-grid"></div>
+  </section>
+
+  <section id="tab-method" class="panel hidden">
+    <dl class="method-dl">
+      <dt>The signal</dt><dd>A schedule of six pinches: the thumb-index distance (in hand sizes) moves from open, 0.14, to closed, 0.02, and back with smooth 4 to 8 frame transitions. The camera stream is that schedule plus Gaussian noise, one to three frame dropouts that repeat the last value, and rare spikes of 0.05. Four noise levels: low, mid, high, and shaky (mid plus a 3 Hz tremor).</dd>
+      <dt>The detectors</dt><dd>threshold: closed below 0.065. hysteresis: closes below 0.05 and opens above 0.08. dwell: needs three frames in a row beyond the far threshold before it switches.</dd>
+      <dt>The filters</dt><dd>mean of 3 or 9 frames, median of 5, exponential smoothing with 0.5 or 0.2, and a One Euro filter, whose cutoff rises with speed so it smooths slow motion and follows fast motion.</dd>
+      <dt>The scoring</dt><dd>A true event is the noiseless distance crossing 0.065. A detector event matches the first unused true event of the same kind from 5 frames before to 20 frames after. Unmatched detector events are spurious (flicker). Unmatched true events are missed. Latency is the match delay in milliseconds.</dd>
+      <dt>What is by construction</dt><dd>More smoothing means less flicker and more lag. Hysteresis and dwell remove flicker by waiting. The results show how much, not whether.</dd>
+      <dt>What is mine and what is not</dt><dd>The One Euro filter is published work (Casiez, Roussel and Vogel, 2012). MediaPipe's hand tracker produces the landmarks such a gesture would read. The signal model, detectors, scoring and experiments are written here. Pinchgate does not run, include or measure MediaPipe, and has no camera or hardware.</dd>
+      <dt>Limits</dt><dd>One synthetic distance, noise that is independent from frame to frame apart from the tremor, no real tracker errors such as lost hands or swapped fingers, and one fixed set of thresholds. The One Euro setting was picked on the dev seeds and is fixed. Real landmark noise may behave differently.</dd>
+    </dl>
+    <p class="fine">Inspired by MediaPipe (google-ai-edge/mediapipe, Apache-2.0). Pinchgate uses none of its code and is not affiliated with it.</p>
+  </section>
+</main>
+<footer><div class="wrap">MIT licensed. Inspired by <a href="https://github.com/google-ai-edge/mediapipe">MediaPipe</a> (Apache-2.0). Synthetic data only.</div></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "pinchgate",
+  "version": "1.0.0",
+  "description": "A pinch gesture detected from simulated noisy hand-landmark distances: threshold, hysteresis and dwell detectors against six stream filters, with flicker and lag measured. Inspired by MediaPipe. Zero runtime dependencies.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "test": "make test",
+    "test:browser": "node tests/browser.mjs",
+    "serve": "python3 -m http.server 8000 --directory docs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.1"
+  }
+}
