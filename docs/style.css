@@ -34,14 +34,14 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(2.8rem, 7vw
 h1 em { font-style: normal; color: var(--yellow); }
 .sub { max-width: 64ch; color: var(--ink-soft); font-size: 17px; margin: 0 0 40px; }
 
-.proof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.15fr); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); }
-.proof__cell { padding: 20px 22px 20px 0; border-right: 1px solid var(--rule); }
+.proof { display: grid; max-width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.15fr); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); }
+.proof__cell { min-width: 0; padding: 20px 22px 20px 0; border-right: 1px solid var(--rule); }
 .proof__cell:nth-of-type(3) { border-right: 0; }
-.proof__label { display: block; font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.13em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+.proof__label { overflow-wrap: anywhere; display: block; font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.13em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
 .proof__cell strong { display: block; font-family: var(--display); font-weight: 700; font-size: 46px; line-height: 0.95; letter-spacing: -0.03em; }
 .proof__cell:nth-of-type(2) strong, .proof__cell:nth-of-type(3) strong { color: var(--yellow); }
-.proof__note { display: block; font-family: var(--mono); font-size: 10.5px; color: var(--muted); margin-top: 10px; }
-.proof__cap { margin: 0; padding: 20px 0 20px 22px; font-size: 13.5px; line-height: 1.55; color: var(--muted); border-left: 1px solid var(--rule); }
+.proof__note { overflow-wrap: anywhere; display: block; font-family: var(--mono); font-size: 10.5px; color: var(--muted); margin-top: 10px; }
+.proof__cap { overflow-wrap: anywhere; margin: 0; padding: 20px 0 20px 22px; font-size: 13.5px; line-height: 1.55; color: var(--muted); border-left: 1px solid var(--rule); }
 
 .panel { padding: 52px 34px 16px; }
 .hidden { display: none !important; }
@@ -84,7 +84,7 @@ tbody tr:last-child td { border-bottom: 0; }
 @media (max-width: 980px) {
   .wrap, .head-row, .hero, .panel, .foot { padding-left: 20px; padding-right: 20px; }
   .deck { grid-template-columns: 1fr 1fr; }
-  .proof { grid-template-columns: 1fr 1fr; }
+  .proof { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .proof__cell { border-bottom: 1px solid var(--rule); }
   .proof__cap { grid-column: 1 / -1; border-left: 0; padding-left: 0; }
   .method-dl { grid-template-columns: 1fr; }
