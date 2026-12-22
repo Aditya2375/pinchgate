@@ -3,15 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pinchgate - steadying a pinch gesture, measured</title>
-<meta name="description" content="A pinch gesture detected from noisy hand-landmark distances: single threshold, hysteresis and dwell detectors, six stream filters, and a measured trade between flicker and lag. Synthetic data only.">
+<title>Pinchgate — six pinches, zero false ones, measured</title>
+<meta name="description" content="A hand tracker reports thumb-to-index distance a little differently every frame. Pinchgate turns that jittery number into clean pinch events and measures the trade: detectors and filters compared for spurious events and lag on synthetic recordings. Inspired by MediaPipe. No camera, runs in the browser.">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
   <div class="wrap head-row">
-    <div class="brand"><img src="icon.svg" alt="" width="34" height="34"><div><h1>Pinchgate</h1><p class="tag">steady pinch gestures, measured</p></div></div>
+    <a class="brand" href="#play"><span class="mark">Pinchgate</span><span class="tag">steadying a gesture, measured</span></a>
     <nav>
       <a href="#play" data-tab="play" class="tab on">Playground</a>
       <a href="#results" data-tab="results" class="tab">Results</a>
@@ -19,22 +22,54 @@
     </nav>
   </div>
 </header>
+
+<section class="hero wrap">
+  <p class="kicker">285 frames · 30 per second · one jittery distance</p>
+  <h1>Six pinches.<br><em>Zero false ones.</em></h1>
+  <p class="sub">A hand tracker gives you the distance between thumb tip and index tip, and gives it to you a little
+  differently on every frame. A pinch app has to turn that noisy number into two clean events, close and open,
+  without firing on a tremor and without waiting so long that the gesture feels dead. Pinchgate runs that whole
+  decision on recorded signals and counts the two costs that matter: events that should not exist, and events
+  that arrive late.</p>
+  <div class="proof">
+    <div class="proof__cell">
+      <span class="proof__label">true pinch events</span>
+      <strong>6</strong>
+      <span class="proof__note">in the recording</span>
+    </div>
+    <div class="proof__cell">
+      <span class="proof__label">spurious</span>
+      <strong>0</strong>
+      <span class="proof__note">events the truth does not have</span>
+    </div>
+    <div class="proof__cell">
+      <span class="proof__label">missed</span>
+      <strong>0</strong>
+      <span class="proof__note">events found late or not at all</span>
+    </div>
+    <p class="proof__cap">The default view: one recording, one filter, one detector. Tighten the filter and the
+    spurious count falls while the misses climb; that trade is the whole project, and every number on the page is
+    counted from the signal shown.</p>
+  </div>
+</section>
+
 <main class="wrap">
+
   <section id="tab-play" class="panel">
-    <p class="lede">A hand tracker reports how far the thumb tip is from the index tip, a little differently on every frame. A <strong>pinch</strong> app has to turn that jittery number into clean close and open events. Pick a noise level, a filter and a detector and watch one simulated recording. There is no camera here: the distance is a synthetic schedule with added noise.</p>
-    <div class="ask-bar">
-      <select id="n-select" aria-label="noise level"></select>
-      <select id="f-select" aria-label="filter"></select>
-      <select id="d-select" aria-label="detector"></select>
-      <select id="s-select" aria-label="recording"></select>
+    <div class="deck">
+      <label class="ctl"><span>noise level</span><select id="n-select" aria-label="noise level"></select></label>
+      <label class="ctl"><span>filter</span><select id="f-select" aria-label="filter"></select></label>
+      <label class="ctl"><span>detector</span><select id="d-select" aria-label="detector"></select></label>
+      <label class="ctl"><span>recording</span><select id="s-select" aria-label="recording"></select></label>
     </div>
     <div class="chips" id="status"></div>
-    <h3>Replay</h3>
-    <pre class="md chart tall" id="trace"></pre>
+    <div class="slab">
+      <div class="slab__bar"><span>truth, camera signal, events</span><span>generated in this page</span></div>
+      <pre class="md chart tall" id="trace"></pre>
+    </div>
   </section>
 
   <section id="tab-results" class="panel hidden">
-    <p class="lede">Every number below is computed in your browser by the same code the tests run in Node. Each recording has six pinches at 30 frames per second.</p>
     <div id="results-grid"></div>
   </section>
 
@@ -51,7 +86,12 @@
     <p class="fine">Inspired by MediaPipe (google-ai-edge/mediapipe, Apache-2.0). Pinchgate uses none of its code and is not affiliated with it.</p>
   </section>
 </main>
-<footer><div class="wrap">MIT licensed. Inspired by <a href="https://github.com/google-ai-edge/mediapipe">MediaPipe</a> (Apache-2.0). Synthetic data only.</div></footer>
+
+<footer class="wrap foot">
+  <span>MIT · Aditya Kulkarni</span>
+  <a href="https://github.com/Aditya2375/pinchgate">source and tests ↗</a>
+</footer>
+
 <script type="module" src="app.js"></script>
 </body>
 </html>
